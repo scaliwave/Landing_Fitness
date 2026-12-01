@@ -298,7 +298,8 @@
   }
 
   // Runs before fitScenes, because prices and the banner change how tall the Planes scene is.
-  if (updatePromo()) {
+  // class="promo-ended" on <html> in index.html switches the promotion off.
+  if (!document.documentElement.classList.contains('promo-ended') && updatePromo()) {
     watchPromoBanner();
     const promoTimer = setInterval(() => {
       if (updatePromo()) return;

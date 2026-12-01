@@ -37,7 +37,7 @@ Son 5 escenas `<section class="scene">`, identificadas con `data-scene-index`:
 | 0 | Hola, soy Teo | Presentación |
 | 1 | T.E.O | Cubos y tarjetas de Transforma, Enfócate y Optimiza |
 | 2 | Testimonios | Antes y después con testimonios reales |
-| 3 | Planes | Planes Plus y Diamante |
+| 3 | Planes | Planes Rutina, Plus y Diamante |
 | 4 | Empezar | Llamado final a escribir por WhatsApp |
 
 Si agregas, quitas o reordenas escenas, actualiza también el array `LABELS` de `js/main.js` y las alturas por escena de `css/style.css`.
@@ -54,13 +54,13 @@ Si agregas, quitas o reordenas escenas, actualiza también el array `LABELS` de 
 
 ## WhatsApp
 
-Los 4 botones de contacto están en `index.html` (plan Plus, plan Diamante, llamado final y el botón flotante `#waFloat`) y usan este formato:
+Los 5 botones de contacto están en `index.html` (plan Rutina, plan Plus, plan Diamante, llamado final y el botón flotante `#waFloat`) y usan este formato:
 
 ```text
 https://wa.me/573024195551?text=<mensaje codificado para URL>
 ```
 
-- Si cambia el número, actualízalo en los 4 enlaces.
+- Si cambia el número, actualízalo en los 5 enlaces.
 - **Botón flotante:** usa el ícono y el verde oficiales de WhatsApp. En escritorio es un botón redondo abajo a la derecha que muestra "Escríbeme por WhatsApp" al pasar el mouse; en móvil es una barra centrada abajo con el ícono y el texto. `js/main.js` le agrega `.is-hidden` en la última escena, que ya tiene su propio botón. En móvil, el contenido de las escenas deja `--float-clear` libre abajo para que el botón no tape los botones de los planes.
 - Usa `wa.me/<número>`, no un enlace `wa.me/message/...`: cada botón necesita su propio mensaje en `?text=`.
 - **Trazabilidad de anuncios:** `js/utm-whatsapp.js` lee `?utm_content=` de la URL del anuncio, lo guarda 7 días y, al tocar un botón de WhatsApp, agrega la palabra al final del mensaje, por ejemplo `(ESPALDA)`. No cambia los enlaces del HTML: los modifica en el momento del clic.
@@ -68,7 +68,7 @@ https://wa.me/573024195551?text=<mensaje codificado para URL>
 
 ## Promoción Black Friday
 
-La escena de Planes muestra precios de Black Friday hasta el final del 30 de noviembre de 2026, hora de Colombia.
+**Apagada desde el 1 de diciembre de 2026.** El código se conserva para reutilizarlo: `<html class="promo-ended">` en `index.html` oculta todo lo `.promo-only`, muestra los precios `.regular-only` y evita que corran la cuenta regresiva y el confeti. Para activar otra promoción, quita esa clase y actualiza `PROMO_END`, fechas, textos ("Black Friday", porcentajes) y precios. Lo que sigue describe la promoción de Black Friday tal como quedó. El plan Rutina ($77.700) se agregó después y no tiene elementos de promoción.
 
 - **Precios promocionales:** Plus a $124.900 (normal: $149.900) y Diamante a $299.999 (normal: $399.900). Están en `index.html`, en los elementos `.promo-only`. La primera pantalla también anuncia el precio de Plus (`.hero-offer`) junto al botón "Ver planes", que lleva a `#planes`.
 - **Énfasis visual (negro y dorado):** los colores están en las variables `--gold-*` de `:root` en `css/style.css`. La portada muestra una etiqueta dorada, el botón "Ver planes" dorado metálico y una mini cuenta regresiva (`[data-promo-short]`); al terminar la promoción el botón vuelve al azul. En Planes: banner negro con borde dorado, insignias "17% OFF" y "25% OFF" (`.plan-off`, calculadas sobre los precios normales) y una ráfaga de confeti (`launchConfetti` en `js/main.js`) la primera vez que el banner entra en pantalla. El confeti se dibuja en un `<canvas>` fijo que se borra solo a los ~3,5 s, y no aparece con `prefers-reduced-motion`. Si cambian los precios, recalcula los porcentajes.
