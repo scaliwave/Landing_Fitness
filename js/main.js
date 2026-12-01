@@ -308,6 +308,11 @@
     }, 1000);
   }
 
+  // Seasonal texts leave on their own after data-hide-after. Runs before fitScenes, since it changes heights.
+  document.querySelectorAll('[data-hide-after]').forEach((el) => {
+    if (Date.now() >= new Date(el.dataset.hideAfter).getTime()) el.remove();
+  });
+
   fitScenes();
   update();
 

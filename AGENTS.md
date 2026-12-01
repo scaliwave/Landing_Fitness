@@ -24,6 +24,7 @@ Landing page en español de **Proyecto TEO** ("Transforma - Enfócate - Optimiza
 | `css/style.css` | Estilos, variables de tema en `:root` y diseño responsive |
 | `js/main.js` | Animaciones ligadas al scroll, navegación por puntos y cubos/tarjetas T.E.O |
 | `js/utm-whatsapp.js` | Agrega la palabra clave del anuncio (`utm_content`) al mensaje de WhatsApp |
+| `js/navidad.js` | Nevada navideña en la portada y la sección final |
 | `assets/img/` | Imágenes en WebP y `favicon.png` |
 | `scripts/optimize-images.py` | Conversión puntual a WebP. Requiere Pillow y una carpeta `uploads/` con los originales, que no está en el repositorio |
 | `.github/workflows/static.yml` | Publicación en GitHub Pages |
@@ -75,6 +76,14 @@ https://wa.me/573024195551?text=<mensaje codificado para URL>
 - **Fin automático:** cuando pasa `PROMO_END` en `js/main.js`, la página agrega `.promo-ended` a `<html>`, oculta `.promo-only` y muestra `.regular-only`, que tiene los precios normales.
 - **Otra promoción:** cambia `PROMO_END`, los textos con la fecha y los precios. No taches un precio que no se haya cobrado de verdad.
 
+## Navidad
+
+`js/navidad.js` dibuja nieve en un `<canvas>` sobre la portada (escena 0) y la sección final (escena 4). Se apaga sola al terminar el 6 de enero de 2027, hora de Colombia (`SNOW_END`), solo anima mientras la sección está en pantalla y no aparece con `prefers-reduced-motion`. No la extiendas a Planes ni a Testimonios: compite con la lectura.
+
+## Textos de temporada
+
+Un elemento con `data-hide-after="<fecha ISO con zona>"` se quita solo al pasar esa fecha (`js/main.js`). Hoy lo usa la frase de año nuevo del plan Rutina (`.plan-hook`), visible hasta el final del 31 de enero de 2027, hora de Colombia.
+
 ## Ejecutar y verificar
 
 No hay dependencias, compilación ni pruebas automatizadas.
@@ -87,7 +96,7 @@ Después abre http://localhost:8080 y revisa los cambios en escritorio y en móv
 
 ## Publicación
 
-- **Versión en los enlaces:** `index.html` carga `css/style.css`, `js/main.js` y `js/utm-whatsapp.js` con `?v=AAAA-MM-DD`. GitHub Pages deja que el navegador guarde los archivos 10 minutos (y algunos celulares más), así que al cambiar CSS o JS actualiza esa fecha en los tres enlaces; si no, los visitantes pueden ver una mezcla de la versión vieja y la nueva.
+- **Versión en los enlaces:** `index.html` carga `css/style.css`, `js/main.js`, `js/utm-whatsapp.js` y `js/navidad.js` con `?v=AAAA-MM-DD`. GitHub Pages deja que el navegador guarde los archivos 10 minutos (y algunos celulares más), así que al cambiar CSS o JS actualiza esa fecha en los cuatro enlaces; si no, los visitantes pueden ver una mezcla de la versión vieja y la nueva.
 
 
 `static.yml` publica en GitHub Pages con cada push a `main` y sube **todo el repositorio**, no solo el sitio. Cualquier archivo que se agregue queda accesible públicamente en la URL del sitio, así que no incluyas secretos ni archivos privados.
